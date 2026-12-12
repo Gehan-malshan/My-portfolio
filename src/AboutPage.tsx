@@ -20,7 +20,8 @@ const aboutLogos: Record<string, string> = {
   'Redis Associate Software Operator': '/about-logos/redis-associate.png',
   'AWS Academy Graduate – Cloud Foundations': '/about-logos/aws-cloud-foundations.png',
   'AWS Certified Cloud Practitioner': '/about-logos/aws-certified-cloud-practitioner.png',
-  'Oracle Cloud Infrastructure 2026 Foundations Associate': '/about-logos/oracle-cloud-foundations-2026.png',
+  'AWS Certified Solutions Architect – Associate': '/about-logos/aws-solutions-architect-associate.png',
+  'Oracle Cloud Infrastructure Certified Foundations Associate': '/about-logos/oracle-cloud-foundations-2026.png',
   KodeKloud: '/about-logos/cloud-logo.png',
   '2nd Runner-up · Master Designer v3.0': '/about-logos/master-designer.png',
   'Inter-Faculty Taekwondo Championship': '/about-logos/university-of-sri-jayewardenepura.png',
@@ -117,12 +118,23 @@ export default function AboutPage() {
       </section>
 
       <section className="about-cv-section" id="about-certifications" aria-labelledby="about-certifications-title">
-        <div className="about-cv-section-label"><ScrollText size={19} aria-hidden="true"/><h2 id="about-certifications-title"><TitleShine>Certifications & qualifications</TitleShine></h2></div>
+        <div className="about-cv-section-label"><ScrollText size={19} aria-hidden="true"/><h2 id="about-certifications-title"><TitleShine>Certifications</TitleShine></h2></div>
         <div className="about-cv-rows">
           {portfolio.certifications.map(item => <article className="about-cv-row about-cv-row-compact" key={item.title}>
             <LogoSlot name={item.issuer} logoKey={item.title}/>
-            <div className="about-cv-row-body"><p className="about-cv-organization">{item.issuer}</p><h3>{item.title}</h3></div>
+            <div className="about-cv-row-body"><p className="about-cv-organization">{item.issuer}</p><h3>{item.title}</h3><a className="about-cv-credential-link" href={item.credentialUrl} target="_blank" rel="noopener noreferrer">View credential <ArrowUpRight size={14} aria-hidden="true"/></a></div>
             {item.issued && <p className="about-cv-date">{item.issued}</p>}
+          </article>)}
+        </div>
+      </section>
+
+      <section className="about-cv-section" id="about-training" aria-labelledby="about-training-title">
+        <div className="about-cv-section-label"><ScrollText size={19} aria-hidden="true"/><h2 id="about-training-title"><TitleShine>Training Courses</TitleShine></h2></div>
+        <div className="about-cv-rows">
+          {portfolio.trainingCourses.map(item => <article className="about-cv-row about-cv-row-compact" key={item.title}>
+            <LogoSlot name={item.issuer} logoKey={item.title}/>
+            <div className="about-cv-row-body"><p className="about-cv-organization">{item.issuer}</p><h3>{item.title}</h3></div>
+            <p className="about-cv-date">{item.issued}</p>
           </article>)}
         </div>
       </section>
