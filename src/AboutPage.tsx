@@ -133,7 +133,7 @@ export default function AboutPage() {
         <div className="about-cv-rows">
           {portfolio.trainingCourses.map(item => <article className="about-cv-row about-cv-row-compact" key={item.title}>
             <LogoSlot name={item.issuer} logoKey={item.title}/>
-            <div className="about-cv-row-body"><p className="about-cv-organization">{item.issuer}</p><h3>{item.title}</h3></div>
+            <div className="about-cv-row-body"><p className="about-cv-organization">{item.issuer}</p><h3>{item.title}</h3><a className="about-cv-credential-link" href={item.credentialUrl} target="_blank" rel="noopener noreferrer">View credential <ArrowUpRight size={14} aria-hidden="true"/></a></div>
             <p className="about-cv-date">{item.issued}</p>
           </article>)}
         </div>

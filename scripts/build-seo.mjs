@@ -66,7 +66,7 @@ for (const page of pages) {
     <title>${esc(page.title)}</title>`
   const html = template
     .replace(/    <meta name="description"[\s\S]*?    <title>[\s\S]*?<\/title>/, `    ${tags}`)
-    .replace('<div id="root"></div>', `<div id="root"><div class="seo-initial-content" style="min-height:100vh;background:#080808;color:#f2f2f2;font:18px/1.6 Arial,sans-serif;padding:6rem max(2rem,10vw)">${page.body}</div></div>`)
+    .replace('<div id="root"></div>', `<div id="root"></div><noscript><div style="background:#080808;color:#f2f2f2;font:18px/1.6 Arial,sans-serif;padding:6rem max(2rem,10vw)">${page.body}</div></noscript>`)
   const path = page.path === '/' ? new URL('index.html', dist) : new URL(`${page.path.slice(1)}/index.html`, dist)
   await mkdir(new URL('./', path), { recursive: true })
   await writeFile(path, html)

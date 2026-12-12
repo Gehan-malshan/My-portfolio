@@ -85,11 +85,13 @@ function Home() {
             <h2 id="about-title"><TitleShine>Building software</TitleShine>{' '}<em><TitleShine>from code to cloud</TitleShine></em></h2>
             <p>{portfolio.about}</p>
             <p>{portfolio.aboutMore}</p>
-            <div className="about-actions"><TacticalLink label="More about me" onClick={() => void router.navigate({ to: '/about' })}/></div>
-            <nav className="about-socials hero-socials" aria-label="About social links">
-              {[contactPlatforms[0], contactPlatforms[2]].map(({ label, href, Icon }) =>
-                <ContactIcon label={label} href={href} Icon={Icon} variant="hero" onMissing={onMissingContact} key={label}/>)}
-            </nav>
+            <div className="about-action-row">
+              <div className="about-actions"><TacticalLink label="More about me" href="/about"/></div>
+              <nav className="about-socials hero-socials" aria-label="About social links">
+                {[contactPlatforms[0], contactPlatforms[2]].map(({ label, href, Icon }) =>
+                  <ContactIcon label={label} href={href} Icon={Icon} variant="hero" onMissing={onMissingContact} key={label}/>)}
+              </nav>
+            </div>
           </div>
         </div>
       </section>
