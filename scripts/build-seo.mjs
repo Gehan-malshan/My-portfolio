@@ -11,7 +11,7 @@ const link = (path, label) => `<a href="${esc(path)}">${esc(label)}</a>`
 const paragraph = value => `<p>${esc(value)}</p>`
 const person = {
   '@type': 'Person', '@id': `${origin}/#gehan-malshan`, name: portfolio.name,
-  url: `${origin}/`, image: absolute('/gehan-color-cutout.png'),
+  url: `${origin}/`, image: absolute('/gehan-color-cutout.webp'),
   sameAs: [portfolio.github, portfolio.linkedin],
   jobTitle: portfolio.role,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Sri Jayewardenepura' },

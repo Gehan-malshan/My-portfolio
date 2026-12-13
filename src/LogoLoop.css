@@ -7,7 +7,7 @@
 .logo-loop-item img{display:block;width:100%;height:100%;object-fit:contain;max-width:var(--logo-loop-height);pointer-events:none;transition:filter .35s,opacity .35s,transform .35s}
 .logo-loop-muted .logo-loop-item img{filter:none;opacity:1}
 .logo-loop-muted .logo-loop-item.is-dark-brand img{filter:grayscale(1) brightness(0) invert(.85)}
-.logo-loop-muted .logo-loop-item img:is([src$="/python.png"],[src$="/css3.png"]){filter:brightness(1.6)}
+.logo-loop-muted .logo-loop-item img:is([src$="/python.webp"],[src$="/css3.webp"]){filter:brightness(1.6)}
 .logo-loop-muted .logo-loop-item:hover img{filter:none;opacity:1}
 .logo-loop-item.is-dark-brand:hover{background:#e8e8e8;border-radius:10px}
 .logo-loop-scale .logo-loop-item:hover img{transform:scale(1.15)}

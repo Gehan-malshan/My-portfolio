@@ -10,21 +10,21 @@ import SplashCursor from './SplashCursor'
 import './AboutPage.css'
 
 const aboutLogos: Record<string, string> = {
-  ICTS: '/about-logos/icts.png',
-  VoiceTech: '/about-logos/voicetech.png',
-  'IEEE ComSoc USJ': '/about-logos/ieee-comsoc-usj.png',
-  'University of Sri Jayewardenepura': '/about-logos/university-of-sri-jayewardenepura.png',
-  'Mahinda Rajapaksha College, Homagama': '/about-logos/mahinda-rajapaksha-college.png',
-  'LFS101: Introduction to Linux': '/about-logos/lfs101-linux.png',
-  'LFS158: Introduction to Kubernetes': '/about-logos/lfs158-kubernetes.png',
-  'Redis Associate Software Operator': '/about-logos/redis-associate.png',
-  'AWS Academy Graduate – Cloud Foundations': '/about-logos/aws-cloud-foundations.png',
-  'AWS Certified Cloud Practitioner': '/about-logos/aws-certified-cloud-practitioner.png',
-  'AWS Certified Solutions Architect – Associate': '/about-logos/aws-solutions-architect-associate.png',
-  'Oracle Cloud Infrastructure Certified Foundations Associate': '/about-logos/oracle-cloud-foundations-2026.png',
-  KodeKloud: '/about-logos/cloud-logo.png',
-  '2nd Runner-up · Master Designer v3.0': '/about-logos/master-designer.png',
-  'Inter-Faculty Taekwondo Championship': '/about-logos/university-of-sri-jayewardenepura.png',
+  ICTS: '/about-logos/icts.webp',
+  VoiceTech: '/about-logos/voicetech.webp',
+  'IEEE ComSoc USJ': '/about-logos/ieee-comsoc-usj.webp',
+  'University of Sri Jayewardenepura': '/about-logos/university-of-sri-jayewardenepura.webp',
+  'Mahinda Rajapaksha College, Homagama': '/about-logos/mahinda-rajapaksha-college.webp',
+  'LFS101: Introduction to Linux': '/about-logos/lfs101-linux.webp',
+  'LFS158: Introduction to Kubernetes': '/about-logos/lfs158-kubernetes.webp',
+  'Redis Associate Software Operator': '/about-logos/redis-associate.webp',
+  'AWS Academy Graduate – Cloud Foundations': '/about-logos/aws-cloud-foundations.webp',
+  'AWS Certified Cloud Practitioner': '/about-logos/aws-certified-cloud-practitioner.webp',
+  'AWS Certified Solutions Architect – Associate': '/about-logos/aws-solutions-architect-associate.webp',
+  'Oracle Cloud Infrastructure Certified Foundations Associate': '/about-logos/oracle-cloud-foundations-2026.webp',
+  KodeKloud: '/about-logos/cloud-logo.webp',
+  '2nd Runner-up · Master Designer v3.0': '/about-logos/master-designer.webp',
+  'Inter-Faculty Taekwondo Championship': '/about-logos/university-of-sri-jayewardenepura.webp',
 }
 
 type EntryPhoto = { src: string; alt: string }
@@ -91,7 +91,7 @@ export default function AboutPage() {
 
       <section className="about-cv-profile" aria-labelledby="about-profile-title">
         <div className="about-cv-profile-portrait">
-          <img src="/gehan-color-cutout.png" alt="Portrait of Gehan Malshan" loading="lazy"/>
+          <img src="/gehan-color-cutout.webp" alt="Portrait of Gehan Malshan" width="1086" height="1448" loading="lazy" decoding="async"/>
         </div>
         <div className="about-cv-profile-copy">
           <span className="about-cv-kicker">A little more about me</span>

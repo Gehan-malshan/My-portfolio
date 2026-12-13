@@ -86,7 +86,7 @@ export default function SpiralTechGallery() {
 
   return <div className="spiral-tech" ref={rootRef} role="list" aria-label="Tools and technologies in a rotating spiral. Drag or use arrow keys to browse." tabIndex={0}>
     {galleryItems.map(({ slug, name }) => <div className="spiral-tech-card" role="listitem" key={slug} title={name}>
-      <img src={`/tech-png/${slug}.png`} alt={name} loading="lazy" decoding="async" draggable={false}/>
+      <img src={`/tech-png/${slug}.webp`} alt={name} loading="lazy" decoding="async" draggable={false}/>
     </div>)}
   </div>
 }

@@ -11,7 +11,7 @@ export default function TechLogos() {
       <div className="tech-loop-stack">
         {loopRows.map((row, index) => <LogoLoop
           key={index}
-          logos={row.map(([name, icon]) => ({ src: `/tech-png/${icon}.png`, alt: name, title: name, darkOnLight: darkTechnologyIcons.has(icon) }))}
+          logos={row.map(([name, icon]) => ({ src: `/tech-png/${icon}.webp`, alt: name, title: name, darkOnLight: darkTechnologyIcons.has(icon) }))}
           ariaLabel={`Technology logos, row ${index + 1}`}
           className="technology-loop"
           speed={index === 0 ? 72 : 64}

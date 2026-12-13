@@ -11,9 +11,9 @@ type GalleryItem = {
 }
 
 const logos: Record<string, string> = {
-  ICTS: '/about-logos/icts.png',
-  VoiceTech: '/about-logos/voicetech.png',
-  'IEEE ComSoc USJ': '/about-logos/ieee-comsoc-usj.png',
+  ICTS: '/about-logos/icts.webp',
+  VoiceTech: '/about-logos/voicetech.webp',
+  'IEEE ComSoc USJ': '/about-logos/ieee-comsoc-usj.webp',
 }
 
 export default function VolunteerGalleryStack({ item }: { item: GalleryItem }) {
@@ -53,7 +53,7 @@ export default function VolunteerGalleryStack({ item }: { item: GalleryItem }) {
         transition={{ duration: reducedMotion ? 0 : .55, ease: [.22, 1, .36, 1] }}
         style={{ zIndex: 4 - depth }}
       >
-        <img src={photo.src} alt={placeholder ? '' : photo.alt} loading="lazy"/>
+        <img src={photo.src} alt={placeholder ? '' : photo.alt} loading="lazy" decoding="async"/>
         {placeholder && <span className="volunteer-gallery-placeholder-label">{item.organization}<small>Photos coming soon</small></span>}
       </motion.button>
     })}

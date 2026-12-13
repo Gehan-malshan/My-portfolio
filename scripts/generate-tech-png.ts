@@ -1,4 +1,4 @@
-// Regenerate the local, transparent technology PNGs with `bun run icons`.
+// Regenerate the local, transparent technology WebP icons with `bun run icons`.
 // Artwork comes from Devicon (MIT); existing brand SVGs are used where Devicon
 // does not offer that mark. Keeping the output local avoids runtime CDN requests.
 import { readFile, mkdir } from 'node:fs/promises'
@@ -47,7 +47,7 @@ for (const [name, slug] of technologies) {
     .extend({ top: 8, bottom: 8, left: 8, right: 8, background: { r: 0, g: 0, b: 0, alpha: 0 } })
   if (slug === 'nextdotjs') pipeline.negate({ alpha: false })
   await pipeline
-    .png()
-    .toFile(`${folder}${slug}.png`)
+    .webp({ quality: 85, alphaQuality: 90, effort: 5 })
+    .toFile(`${folder}${slug}.webp`)
   process.stdout.write(`${name}: ${origin}\n`)
 }
