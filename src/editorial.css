@@ -222,7 +222,6 @@
 
 /* Editorial About portrait and introduction. */
 .about-feature{position:relative;overflow:hidden;padding:0;background:#020202}
-.about-feature::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 12%,#ffffff14,transparent 45%);pointer-events:none}
 .about-feature-inner{position:relative;display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);align-items:stretch;max-width:1440px;min-height:750px;margin:auto}
 .about-portrait{position:relative;overflow:hidden;min-height:750px;background:#030303}
 .about-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 72%,#020202 100%),linear-gradient(0deg,#020202,transparent 18%);pointer-events:none}
@@ -382,9 +381,8 @@
 .volunteering{background:var(--section-dark)}
 .site-footer{background:var(--section-dark)}
 
-/* Static section light and fine lines. */
+/* Keep sections clipped without adding fixed oval light patches. */
 :is(.project-showcase,.tech-section,.github-activity,.education,.volunteering,.footer-invitation){position:relative;isolation:isolate;overflow:hidden}
-:is(.project-showcase,.tech-section,.github-activity,.education,.volunteering,.footer-invitation)::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 28% 30% at 18% 38%,#ffffff1c,transparent 85%),radial-gradient(ellipse 24% 26% at 84% 72%,#ffffff12,transparent 85%)}
 :is(.project-showcase,.tech-section,.github-activity,.education,.volunteering)>.section-inner,.footer-invitation>.footer-invitation-inner{position:relative;z-index:1}
 
 /* Clip decorative overflow without creating a scroll container around the sticky milestone image. */
