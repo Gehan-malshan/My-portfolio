@@ -56,6 +56,16 @@ function Home() {
     return () => window.clearTimeout(timeout)
   }, [contactNotice])
   const onMissingContact = (label: string) => setContactNotice(`${label} contact details are coming soon.`)
+  const openAbout = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const navigate = () => router.navigate({ to: '/about' })
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(navigate)
+    } else {
+      void navigate()
+    }
+  }
   return <>
     <PagePreloader/>
     <SplashCursor colors={['#ffffff']} rainbow={false} colorSpeed={0.2} force={0.15} shading={0.21} swirl={7} momentum={0.4} intensity={0.7} size={0.55} trail={0.5} intro={false} quality="medium" zIndex={25} excludeSelector=".hero"/>
@@ -86,7 +96,7 @@ function Home() {
             <p>{portfolio.about}</p>
             <p>{portfolio.aboutMore}</p>
             <div className="about-action-row">
-              <div className="about-actions"><TacticalLink label="More about me" href="/about"/></div>
+              <div className="about-actions"><TacticalLink label="More about me" href="/about" onNavigate={openAbout}/></div>
               <nav className="about-socials hero-socials" aria-label="About social links">
                 {[contactPlatforms[0], contactPlatforms[2]].map(({ label, href, Icon }) =>
                   <ContactIcon label={label} href={href} Icon={Icon} variant="hero" onMissing={onMissingContact} key={label}/>)}
