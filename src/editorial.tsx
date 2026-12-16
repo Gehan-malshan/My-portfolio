@@ -15,6 +15,7 @@ import BlurredHeroTicker from './BlurredHeroTicker'
 import EducationProgress from './EducationProgress'
 import GithubCalendar from './GithubCalendar'
 import SpiralTechGallery from './SpiralTechGallery'
+import AboutProjectGallery from './AboutProjectGallery'
 import ProjectShowcase from './ProjectShowcase'
 import ProjectDetail from './ProjectDetail'
 import AboutPage from './AboutPage'
@@ -89,6 +90,7 @@ function Home() {
       </section>
       <section className="section about-feature" id="about" aria-labelledby="about-title">
         <div className="about-feature-inner">
+          <AboutProjectGallery/>
           <SpiralTechGallery/>
           <div className="about-copy">
             <span className="about-eyebrow">Know about me</span>
