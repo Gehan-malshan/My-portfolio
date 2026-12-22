@@ -36,14 +36,14 @@ export default function ProjectShowcase() {
           onClick={event => handleCardClick(event, index)}
           aria-label={`View ${project.title} project details`}
         >
-          {'collage' in project && project.collage ? <span className="project-card-collage" aria-hidden="true">{project.collage.map(image => <img key={image.src} src={image.src} alt="" loading="lazy" decoding="async"/>)}</span> : <motion.img
+          <motion.img
             src={project.image}
             alt={`${project.title} project image`}
             initial={reducedMotion ? false : { opacity: 0, scale: 1.08 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: .18 }}
             transition={{ duration: reducedMotion ? 0 : .7, ease: [.22, 1, .36, 1], delay: index * .09 }}
-          />}
+          />
           <span className="project-image-shade" aria-hidden="true"/>
           <span className="project-image-top"><span>{project.number} / {String(projects.length).padStart(2, '0')}</span><ArrowUpRight size={24} aria-hidden="true"/></span>
           <span className="project-image-bottom">
