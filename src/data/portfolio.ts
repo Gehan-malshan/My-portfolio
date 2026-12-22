@@ -74,7 +74,7 @@ export const portfolio = {
       ],
     },
   ],
-  // Project images are Gehan's original uploads in public/projects.
+  // Project imagery is stored locally in public/projects.
   projects: [
     {
       number: '01',
@@ -99,17 +99,48 @@ export const portfolio = {
       slug: 'matchmate',
       title: 'MatchMate',
       category: 'Cloud-native matchmaking platform',
-      description: 'An event-based matchmaking platform built with React, Go services, PostgreSQL, RabbitMQ, and Kubernetes on AWS.',
-      image: '/projects/matchmate-cover.webp',
+      description: 'A complete event-based matchmaking platform with a React app, Go services, and an AWS staging deployment.',
+      image: '/projects/matchmate-landing.webp',
       gallery: [
-        { src: '/projects/matchmate-architecture.webp', alt: 'MatchMate service and data architecture diagram', caption: 'Service architecture' },
-        { src: '/projects/matchmate-aws-architecture.webp', alt: 'MatchMate AWS staging and delivery architecture diagram', caption: 'AWS staging architecture' },
+        { src: '/projects/matchmate-events.webp', alt: 'MatchMate event listings with search, registration status, and free practice events', caption: 'Event discovery' },
+        { src: '/projects/matchmate-aws-architecture.webp', alt: 'MatchMate AWS application, data, delivery, and monitoring architecture', caption: 'Application and delivery architecture' },
+        { src: '/projects/matchmate-aws-network.webp', alt: 'MatchMate VPC, subnet, EKS worker, and RDS network layout', caption: 'AWS network layout' },
       ],
-      overview: 'MatchMate is an event-based matchmaking platform. Members can browse events and reserve free practice seats, while administrators manage registrations and review suggested pairings. The React and TypeScript web app communicates with a Go GraphQL gateway and seven Go domain services.',
-      challenge: 'The system had to coordinate event publication, capacity-safe reservations, moderation, and private matching across independent services while keeping member preferences out of public profiles.',
-      approach: 'Each Go domain service owns its PostgreSQL data. RabbitMQ carries business events through transactional outboxes. Reservation commands use idempotency keys, and the matching engine filters ineligible pairs before deterministic scoring and optimization. Terraform defines AWS infrastructure; GitHub Actions, Jenkins, and Argo CD support tested, reviewed Kubernetes releases.',
-      outcome: 'The core event and free-reservation journey is deployed in AWS staging through CloudFront, S3, EKS, and RDS. Account, event, booking, moderation, and matchmaking APIs are deployed. Payment and notification services run in local Compose; the matching flow uses a reproducible development cohort.',
-      tags: ['React', 'TypeScript', 'Go', 'GraphQL', 'AWS', 'Kubernetes', 'PostgreSQL', 'RabbitMQ'],
+      overview: 'MatchMate is a privacy-conscious event and matchmaking platform. Guests explore listings; members reserve free practice seats; administrators publish events, manage registrations, and review suggested pairings. One React and TypeScript application serves these roles through protected routes, backed by a Go GraphQL gateway and independently buildable services.',
+      challenge: 'Event registration, seat capacity, moderation, and matching have to work together without exposing private preferences or creating duplicate bookings. The system also needs a repeatable path from a code change to a reviewed AWS staging release.',
+      approach: 'Seven Go domain services own their data and migrations. The gateway composes their REST/JSON APIs, PostgreSQL stores service data, and RabbitMQ distributes events recorded through transactional outboxes. Terraform defines AWS resources; GitHub Actions, Jenkins, ECR, and Argo CD form the tested delivery path.',
+      outcome: 'The AWS staging site serves the React app through CloudFront and private S3, with an internal load balancer routing API traffic to EKS and PostgreSQL on RDS. The gateway and five domain APIs are deployed. Payment and notification remain in local Compose; listings and reservations on the public site are fictional practice flows.',
+      detailSections: [
+        {
+          title: 'Member and administrator experience',
+          body: 'Visitors can search event listings and inspect schedules, registration windows, and ticket information. Members use protected routes for profiles and reservations. Administrators publish events, inspect registrations, and review matching runs. Community profiles exclude contact details and private matching answers; there is no member-to-member chat.',
+        },
+        {
+          title: 'Services, data, and messaging',
+          body: 'The Go GraphQL gateway routes browser operations to account/profile, event, booking, moderation, matchmaking, payment, and notification services over REST/JSON. Each domain owns a PostgreSQL database and migrations. Business changes and outbox records commit together, then relay workers publish events to RabbitMQ so consumers can handle retries safely.',
+        },
+        {
+          title: 'Reservations and matching',
+          body: 'Booking checks registration windows, moderation decisions, eligibility, and available capacity before confirming a seat. Idempotency keys stop repeated commands from creating duplicate reservations. The Go matching engine filters unsafe or incompatible pairs, combines weighted answers, and uses deterministic optimization; administrators review results before publication and consent controls what members see.',
+        },
+        {
+          title: 'AWS infrastructure and security',
+          body: 'Terraform provisions a Mumbai VPC with public, private application, and isolated database subnets across two Availability Zones. CloudFront serves assets from private S3 and forwards API traffic through a VPC origin to an internal load balancer and EKS. A private RDS PostgreSQL instance hosts seven logical databases with TLS. EKS Pod Identity and Secrets Manager scope workload access.',
+        },
+        {
+          title: 'CI/CD and GitOps delivery',
+          body: 'GitHub Actions checks pull requests and uses OIDC plus AWS Systems Manager to trigger private Jenkins builds for qualifying main-branch changes. Jenkins runs locked frontend and Go checks plus browser journeys, then publishes static assets to S3 and container images to ECR. Images are scanned and recorded by digest. Reviewed digest-pinned Kubernetes manifests are synchronized with Argo CD, followed by migration, rollout, and readiness checks.',
+        },
+        {
+          title: 'Monitoring, testing, and recovery',
+          body: 'Prometheus collects cluster and workload metrics for Grafana dashboards and Alertmanager rules; CloudWatch retains EKS and RDS logs. The repository includes Go service tests, frontend checks, Playwright event journeys, and Kubernetes policy tests. Operators can restore a retained frontend entry point or revert a reviewed image digest, then verify application and database compatibility.',
+        },
+        {
+          title: 'Current deployment scope',
+          body: 'The gateway plus account, event, booking, moderation, and matchmaking APIs are deployed in AWS staging. Payment and notification services are implemented for local Compose, while the public event flow uses fictional listings and free practice reservations. Matching uses a reproducible development cohort; the repository documents these limits rather than presenting the staging site as a commercial production service.',
+        },
+      ],
+      tags: ['React', 'TypeScript', 'Go', 'GraphQL', 'AWS', 'EKS', 'Terraform', 'Jenkins', 'Argo CD', 'PostgreSQL', 'RabbitMQ'],
       url: 'https://dnv6vo8dv7ehr.cloudfront.net/',
       prototype: '',
       repository: 'https://github.com/Gehan-malshan/Match-Mate-Dating-Web',

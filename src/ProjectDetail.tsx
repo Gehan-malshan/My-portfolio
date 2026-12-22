@@ -17,6 +17,8 @@ export default function ProjectDetail({ slug }: { slug: string }) {
   const index = portfolio.projects.findIndex(item => item.slug === slug)
   const previous = portfolio.projects[(index - 1 + portfolio.projects.length) % portfolio.projects.length]
   const next = portfolio.projects[(index + 1) % portfolio.projects.length]
+  const detailSections = 'detailSections' in project ? project.detailSections : undefined
+  const gallery = project.gallery.length > 0 && <div className={`project-detail-gallery${project.slug === 'matchmate' ? ' is-matchmate' : ''}`}>{project.gallery.map(image => <figure key={image.src}><a href={image.src} target="_blank" rel="noreferrer" aria-label={`Open ${image.caption} image full size`}><img src={image.src} alt={image.alt} loading="lazy" decoding="async"/></a><figcaption>{image.caption} <span>Open image to view full size ↗</span></figcaption></figure>)}</div>
 
   return <main className="project-detail-page">
     <BlinkingDotsFallback/>
@@ -24,8 +26,10 @@ export default function ProjectDetail({ slug }: { slug: string }) {
     <div className="project-detail-top"><Link to="/" hash="projects" className="project-back"><ArrowLeft size={19}/> Back to projects</Link><span>{project.number} / {String(portfolio.projects.length).padStart(2, '0')}</span></div>
     <header className="project-detail-header"><span className="project-kicker">{project.category} / Project details</span><h1><TitleShine>{project.title}</TitleShine></h1><p>{project.description}</p><div className="project-feature-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></header>
     <div className={`project-detail-art${project.slug === 'govilink' ? ' project-detail-art-portrait' : ''}`}><img src={project.image} alt={`${project.title} project image`} decoding="async" fetchPriority="high"/></div>
-    {project.gallery.length > 0 && <div className="project-detail-gallery">{project.gallery.map(image => <figure key={image.src}><img src={image.src} alt={image.alt} loading="lazy" decoding="async"/><figcaption>{image.caption}</figcaption></figure>)}</div>}
+    {project.slug !== 'matchmate' && gallery}
     <div className="project-detail-body"><section><span>01 / Overview</span><p>{project.overview}</p></section><section><span>02 / Challenge</span><p>{project.challenge}</p></section><section><span>03 / Approach</span><p>{project.approach}</p></section><section><span>04 / Outcome</span><p>{project.outcome}</p></section></div>
+    {project.slug === 'matchmate' && gallery}
+    {detailSections && <section className="project-detail-deep-dive" aria-labelledby="project-deep-dive-title"><div className="project-detail-deep-dive-heading"><span className="project-kicker">Engineering case study</span><h2 id="project-deep-dive-title">How MatchMate works</h2><p>Product flows, service boundaries, AWS infrastructure, and the path from code to a verified staging release.</p></div><div className="project-detail-deep-dive-grid">{detailSections.map((section, sectionIndex) => <article key={section.title}><span>{String(sectionIndex + 5).padStart(2, '0')} / MatchMate</span><h3>{section.title}</h3><p>{section.body}</p></article>)}</div></section>}
     {(project.url || project.prototype || project.repository) && <div className="project-detail-links">{project.url && <TacticalLink href={project.url} label={project.slug === 'govilink' ? 'View Behance case study ↗' : 'Visit live project ↗'} newTab/>}{project.prototype && <TacticalLink href={project.prototype} label="Explore Figma prototype ↗" newTab/>}{project.repository && <TacticalLink href={project.repository} label="Source code ↗" newTab/>}</div>}
     <nav className="project-detail-navigation" aria-label="Browse projects"><TacticalLink href={`/projects/${previous.slug}`} label={`← Previous · ${previous.title}`}/><TacticalLink href={`/projects/${next.slug}`} label={`Next · ${next.title} →`}/></nav>
     <div className="project-detail-bottom"><span>Gehan Malshan © {new Date().getFullYear()}</span></div>
