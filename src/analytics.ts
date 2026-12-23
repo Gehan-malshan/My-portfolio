@@ -1,5 +1,7 @@
 const token = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN
-const host = import.meta.env.VITE_POSTHOG_HOST
+const host = import.meta.env.PROD
+  ? `${window.location.origin}/ingest`
+  : import.meta.env.VITE_POSTHOG_HOST
 let analytics: Promise<typeof import('posthog-js').default | undefined> | undefined
 
 export function initAnalytics() {
@@ -8,6 +10,7 @@ export function initAnalytics() {
   analytics = import('posthog-js').then(({ default: posthog }) => {
     posthog.init(token, {
       api_host: host,
+      asset_host: host,
       defaults: '2026-08-30',
       capture_pageview: 'history_change',
       capture_pageleave: true,
