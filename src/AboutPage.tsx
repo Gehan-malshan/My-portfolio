@@ -177,7 +177,7 @@ export default function AboutPage() {
         <span className="about-cv-kicker">The next chapter</span>
         <h2><TitleShine>Let’s build something useful</TitleShine></h2>
         <p>I’m open to DevOps and software engineering internships, cloud projects, and technical collaborations.</p>
-        <div className="about-cv-actions"><TacticalLink href={`mailto:${portfolio.email}`} label="Contact me"/><TacticalLink label="Download CV" ariaLabel="CV will be available soon"/></div>
+        <div className="about-cv-actions"><TacticalLink href={`mailto:${portfolio.email}`} label="Contact me"/><TacticalLink href={portfolio.cvPath} label="Download CV" download/></div>
         <Link to="/" className="about-cv-home-link">Back to portfolio <ArrowUpRight size={17} aria-hidden="true"/></Link>
       </div>
     </footer>

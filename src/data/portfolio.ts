@@ -14,8 +14,8 @@ export const portfolio = {
   github: 'https://github.com/Gehan-malshan',
   githubUsername: 'Gehan-malshan',
   linkedin: 'https://www.linkedin.com/in/gehan-malshan-88a43a322/',
-  cvPath: '/Gehan-Malshan-CV-Template.pdf',
-  cvIsTemplate: true,
+  cvPath: '/Gehan-Malshan-CV.pdf',
+  cvIsTemplate: false,
   education: [
     {
       title: 'Bachelor of Information and Communication Technology (BICT) · Software Technology',

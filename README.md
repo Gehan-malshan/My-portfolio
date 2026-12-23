@@ -14,7 +14,7 @@ Open the local URL printed by Vite, usually `http://localhost:5173`.
 ## Update your details
 
 - Edit `src/data/portfolio.ts` for the rotating hero headlines, introduction, education, projects, volunteering, email, social links, and CV path. The hero and footer social buttons become active when you add real links.
-- Replace `public/Gehan-Malshan-CV-Template.pdf` with your finished CV, then set `cvPath` to its filename and `cvIsTemplate` to `false`.
+- The downloadable CV is `public/Gehan-Malshan-CV.pdf`, linked from the home and About pages.
 - The hero uses `public/gehan-editorial.png`, a generated black-and-white cutout based on your supplied photo.
 - For a project, set `placeholder: false` and add its live or repository URL. Add more objects to the `projects` array as needed.
 - For volunteering, set `placeholder: false` and add entries under the appropriate category.
