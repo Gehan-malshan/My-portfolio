@@ -4,6 +4,18 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/relay/collect",
+      "destination": "https://us.i.posthog.com/i/v0/e/"
+    },
+    {
+      "source": "/relay/collect-legacy",
+      "destination": "https://us.i.posthog.com/e/"
+    },
+    {
+      "source": "/relay/record",
+      "destination": "https://us.i.posthog.com/s/"
+    },
+    {
       "source": "/ingest/static/:path*",
       "destination": "https://us-assets.i.posthog.com/static/:path*"
     },

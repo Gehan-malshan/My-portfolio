@@ -11,6 +11,16 @@ export function initAnalytics() {
     posthog.init(token, {
       api_host: host,
       asset_host: host,
+      rewriteRequestPath: url => {
+        if (url.pathname === '/ingest/i/v0/e/') {
+          url.pathname = '/relay/collect'
+        } else if (url.pathname === '/ingest/e/') {
+          url.pathname = '/relay/collect-legacy'
+        } else if (url.pathname === '/ingest/s/') {
+          url.pathname = '/relay/record'
+        }
+        return url
+      },
       defaults: '2026-08-30',
       capture_pageview: 'history_change',
       capture_pageleave: true,
