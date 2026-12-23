@@ -26,3 +26,15 @@ The current project and volunteering cards are clearly marked starters. Contact 
 ```bash
 bun run build
 ```
+
+## PostHog analytics and session replay
+
+The site includes PostHog pageview tracking for its TanStack Router pages, click events for projects and contact links, and session replay support with input values masked. PostHog loads separately from the main application bundle. Tracking stays off until both environment variables are present.
+
+1. Create a PostHog project and copy its **project token** and **API host** from Project settings. Use the host for your project's region.
+2. Copy `.env.example` to `.env.local` and replace the example values to test locally.
+3. In the Vercel project, add `VITE_POSTHOG_PROJECT_TOKEN` and `VITE_POSTHOG_HOST` under **Settings → Environment Variables**, then redeploy. These `VITE_` values are included in the browser bundle; never use a personal API key here.
+4. In PostHog project settings, enable **Record user sessions**. Review replay masking and recording rules before collecting replays.
+5. Visit the deployed site, navigate to About and a project page, and check PostHog **Live events** for `$pageview`. Check **Session Replay** for the visit. The Web Analytics dashboard shows traffic and page paths.
+
+The SDK does not record canvas or WebGL effects by default. Test traffic can be filtered from reports in PostHog.

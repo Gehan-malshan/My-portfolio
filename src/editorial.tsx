@@ -22,6 +22,7 @@ import VolunteeringMilestones from './VolunteeringMilestones'
 import TitleShine from './components/ui/TitleShine'
 import { portfolio } from './data/portfolio'
 import SeoHead from './SeoHead'
+import { initAnalytics, trackEvent } from './analytics'
 import './tailwind.css'
 import './editorial.css'
 
@@ -43,7 +44,7 @@ function ContactIcon({ label, href, Icon, variant, onMissing }: { label: string,
   const className = variant === 'hero' ? 'contact-icon' : 'contact-orb contact-icon'
   const content = <><span className="contact-icon-tooltip" aria-hidden="true">{label}</span><span className="contact-icon-surface"><span className="contact-icon-fill"/><Icon aria-hidden="true"/></span></>
   return href
-    ? <a className={className} href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel={href.startsWith('mailto:') ? undefined : 'noreferrer'} aria-label={label}>{content}</a>
+    ? <a className={className} href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel={href.startsWith('mailto:') ? undefined : 'noreferrer'} aria-label={label} onClick={() => trackEvent('contact_link_clicked', { destination: label.toLowerCase(), location: 'home' })}>{content}</a>
     : <button className={className} type="button" aria-label={label} onClick={() => onMissing(label)}>{content}</button>
 }
 
@@ -115,4 +116,5 @@ function Home() {
     {contactNotice && <div className="contact-notice" role="status">{contactNotice}</div>}
   </>
 }
+initAnalytics()
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><RouterProvider router={router}/></React.StrictMode>)

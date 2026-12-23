@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { portfolio } from './data/portfolio'
 import TitleShine from './components/ui/TitleShine'
+import { trackEvent } from './analytics'
 import './ProjectShowcase.css'
 
 const projects = portfolio.projects
@@ -12,8 +13,10 @@ export default function ProjectShowcase() {
   const [active, setActive] = useState(0)
   const reducedMotion = useReducedMotion()
   const handleCardClick = (event: MouseEvent<HTMLAnchorElement>, index: number) => {
-    if (!window.matchMedia('(max-width: 700px)').matches || event.detail === 0) return
-    if ((event.target as HTMLElement).closest('.project-image-action')) return
+    if (!window.matchMedia('(max-width: 700px)').matches || event.detail === 0 || (event.target as HTMLElement).closest('.project-image-action')) {
+      trackEvent('project_opened', { project: projects[index].slug })
+      return
+    }
     event.preventDefault()
     setActive(index)
   }
