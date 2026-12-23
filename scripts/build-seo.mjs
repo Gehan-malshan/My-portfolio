@@ -21,7 +21,7 @@ const person = {
 const pages = [
   {
     path: '/', title: 'Gehan Malshan | Software Engineering, DevOps & Cloud Portfolio',
-    description: 'Gehan Malshan is an Information Technology undergraduate focused on software engineering, DevOps, and cloud infrastructure. Explore his projects, education, and experience.',
+    description: 'Gehan Malshan is a BICT undergraduate specializing in Software Technology, with experience in software engineering, DevOps, cloud infrastructure, and student leadership.',
     image: '/og-preview.jpg',
     body: `<main><h1>${esc(portfolio.name)}</h1>${paragraph(portfolio.role)}${paragraph(portfolio.intro)}<h2>About Gehan</h2>${paragraph(portfolio.about)}${paragraph(portfolio.aboutMore)}${link('/about', 'More about Gehan Malshan')}<h2>Projects</h2><ul>${portfolio.projects.map(project => `<li>${link(`/projects/${project.slug}`, project.title)} — ${esc(project.description)}</li>`).join('')}</ul><h2>Education</h2><ul>${portfolio.education.map(item => `<li>${esc(item.title)} — ${esc(item.institution)}</li>`).join('')}</ul><h2>Connect</h2>${link(portfolio.github, 'GitHub')} ${link(portfolio.linkedin, 'LinkedIn')} <a href="mailto:${esc(portfolio.email)}">Email Gehan</a></main>`,
     schema: [
@@ -32,7 +32,7 @@ const pages = [
   },
   {
     path: '/about', title: 'About Gehan Malshan | Education, Certifications & Volunteering',
-    description: 'Learn about Gehan Malshan’s education at the University of Sri Jayewardenepura, cloud and DevOps certifications, awards, and volunteering.',
+    description: 'Learn about Gehan Malshan’s Software Technology education, cloud and DevOps work, certifications, leadership, and volunteering.',
     image: '/og-preview.jpg',
     body: `<main><h1>About Gehan Malshan</h1>${paragraph(portfolio.about)}${paragraph(portfolio.aboutMore)}<h2>Education</h2>${portfolio.education.map(item => `<section><h3>${esc(item.title)}</h3>${paragraph(`${item.institution} · ${item.period}`)}${paragraph(item.description)}</section>`).join('')}<h2>Certifications</h2><ul>${portfolio.certifications.map(item => `<li>${esc(item.title)} — ${esc(item.issuer)}, ${esc(item.issued)}</li>`).join('')}</ul><h2>Training Courses</h2><ul>${portfolio.trainingCourses.map(item => `<li>${esc(item.title)} — ${esc(item.issuer)}, ${esc(item.issued)}</li>`).join('')}</ul><h2>Awards</h2><ul>${portfolio.awards.map(item => `<li>${esc(item.title)} — ${esc(item.issuer)}</li>`).join('')}</ul><h2>Volunteering</h2>${portfolio.volunteering.map(item => `<section><h3>${esc(item.role)}</h3>${paragraph(`${item.organization} · ${item.period}`)}${paragraph(item.description)}</section>`).join('')}${link('/', 'Back to portfolio')}</main>`,
     schema: [{ '@type': 'ProfilePage', '@id': `${origin}/about#webpage`, url: `${origin}/about`, name: 'About Gehan Malshan', isPartOf: { '@id': `${origin}/#website` }, mainEntity: person }],

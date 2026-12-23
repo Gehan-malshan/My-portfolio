@@ -11,7 +11,7 @@ export default function SeoHead() {
     const project = portfolio.projects.find(item => path === `/projects/${item.slug}`)
     const about = path === '/about'
     const title = project ? `${project.title} | Project by Gehan Malshan` : about ? 'About Gehan Malshan | Education, Certifications & Volunteering' : 'Gehan Malshan | Software Engineering, DevOps & Cloud Portfolio'
-    const description = project ? `${project.description} Read Gehan Malshan’s project overview, approach, and outcome.` : about ? 'Learn about Gehan Malshan’s education at the University of Sri Jayewardenepura, cloud and DevOps certifications, awards, and volunteering.' : 'Gehan Malshan is an Information Technology undergraduate focused on software engineering, DevOps, and cloud infrastructure. Explore his projects, education, and experience.'
+    const description = project ? `${project.description} Read Gehan Malshan’s project overview, approach, and outcome.` : about ? 'Learn about Gehan Malshan’s Software Technology education, cloud and DevOps work, certifications, leadership, and volunteering.' : 'Gehan Malshan is a BICT undergraduate specializing in Software Technology, with experience in software engineering, DevOps, cloud infrastructure, and student leadership.'
     const canonical = `${origin}${path === '/' ? '/' : path.replace(/\/$/, '')}`
     const image = `${origin}${project?.image ?? '/og-preview.jpg'}`
     const setMeta = (selector: string, content: string) => {

@@ -96,9 +96,9 @@ export default function AboutPage() {
         <div className="about-cv-profile-copy">
           <span className="about-cv-kicker">A little more about me</span>
           <h2 id="about-profile-title"><TitleShine>Building software from code to cloud</TitleShine></h2>
-          <p>I’m Gehan Malshan, an Information Technology undergraduate at the University of Sri Jayewardenepura. I’m interested in the full path from writing an application to deploying and operating it.</p>
-          <p>In university team projects, I’ve worked with frontend and backend code, Go services, databases, containers, and cloud infrastructure. StudEd and MatchMate have helped me explore service boundaries, deployment workflows, and the practical needs of distributed applications.</p>
-          <p>I’m continuing to learn Linux, Docker, Kubernetes, and cloud platforms, and I’m seeking a DevOps or Software Engineering internship. My roles with ICTS, VoiceTech, and IEEE ComSoc USJ have strengthened the teamwork and communication needed to deliver reliable software together.</p>
+          <p>I’m Gehan Malshan, a Bachelor of Information and Communication Technology undergraduate specializing in Software Technology at the University of Sri Jayewardenepura. I focus on software engineering, DevOps, and cloud systems: from building an application to deploying and observing it.</p>
+          <p>In StudEd and MatchMate, I’ve worked with Go services, databases, containers, Kubernetes, AWS and GCP infrastructure, GitOps workflows, and distributed tracing. Those projects have given me practical experience connecting application code with reliable delivery and operations.</p>
+          <p>Alongside technical work, I’ve led teams in outreach, design, public relations, and event marketing with ICTS, VoiceTech, and IEEE ComSoc USJ. I’m continuing to develop my cloud and DevOps skills and seeking an internship where I can contribute to software delivery while learning from experienced engineers.</p>
         </div>
       </section>
 

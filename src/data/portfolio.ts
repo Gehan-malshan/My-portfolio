@@ -2,14 +2,14 @@
 // Portfolio content verified against Gehan's LinkedIn profile in November 2026.
 export const portfolio = {
   name: 'Gehan Malshan',
-  role: 'Information Technology Undergraduate',
+  role: 'BICT Undergraduate · Software Technology',
   location: 'Sri Lanka',
   heroWords: ['Build', 'Develop', 'Test', 'Deploy', 'Improve'],
-  intro: 'Building software and learning how to deploy, operate, and improve it with cloud-native tools.',
+  intro: 'Building software and the cloud infrastructure, delivery workflows, and observability that support it.',
   about:
-    'I’m an Information Technology undergraduate at the University of Sri Jayewardenepura, focused on software engineering, DevOps, and cloud infrastructure.',
+    'I’m a Bachelor of Information and Communication Technology undergraduate specializing in Software Technology at the University of Sri Jayewardenepura. I build software with a focus on DevOps and cloud infrastructure.',
   aboutMore:
-    'Through team projects, I’m learning how Go services, databases, containers, and deployment tooling fit together. I’m strengthening my Linux, Docker, and Kubernetes skills and looking for a DevOps or Software Engineering internship.',
+    'Through StudEd and MatchMate, I’ve worked across Go services, containers, Kubernetes, AWS and GCP infrastructure, GitOps delivery, and observability. Leading student teams in outreach, design, and event promotion has strengthened how I coordinate people and communicate technical work. I’m seeking a DevOps or Software Engineering internship.',
   email: 'gehanmalshan2@gmail.com',
   github: 'https://github.com/Gehan-malshan',
   githubUsername: 'Gehan-malshan',
@@ -18,10 +18,10 @@ export const portfolio = {
   cvIsTemplate: true,
   education: [
     {
-      title: 'Information Technology Undergraduate',
+      title: 'Bachelor of Information and Communication Technology (BICT) · Software Technology',
       institution: 'University of Sri Jayewardenepura',
       period: '2024 – 2028',
-      description: 'Studying software engineering fundamentals while applying distributed systems, cloud, and deployment concepts in team projects and independent learning.',
+      description: 'Specializing in Software Technology while applying software engineering, distributed systems, cloud infrastructure, and DevOps practices in team projects.',
     },
     {
       title: 'G.C.E. Advanced Level Examination',
@@ -253,7 +253,7 @@ export const portfolio = {
       role: 'Public Relations Team Head · NetX IoT Challenge',
       organization: 'IEEE ComSoc USJ',
       period: 'May – Sep 2026',
-      description: 'Led the public relations team for NetX IoT Challenge 2026, working with the event and visibility teams to build its reach.',
+      description: 'Managed the public relations team for NetX IoT Challenge 2026, coordinating event design, marketing, and communications with organizers to promote the challenge and support its delivery.',
       gallery: [
         { src: '/volunteering/netx/netx-06.webp', alt: 'Gehan at the NetX IoT Challenge grand finale' },
         { src: '/volunteering/netx/netx-02.webp', alt: 'A NetX participant presenting an IoT project to a judge' },
@@ -269,7 +269,7 @@ export const portfolio = {
       role: 'Media & Marketing Co-Head · CryptX 2.0',
       organization: 'ICTS',
       period: 'Feb – Jul 2026',
-      description: 'Co-led media and marketing for CryptX 2.0, documenting and promoting its hackathon, CTF, and designathon.',
+      description: 'Co-led the media and marketing team for CryptX 2.0, promoting its hackathon, CTF, and designathon across universities. Coordinated the team, created promotional media materials, and documented the events.',
       gallery: [
         { src: '/volunteering/cryptx/cryptx-02.webp', alt: 'Gehan helping participants at CryptX 2.0' },
         { src: '/volunteering/cryptx/cryptx-01.webp', alt: 'CryptX 2.0 participants group photo' },
