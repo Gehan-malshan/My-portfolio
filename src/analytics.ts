@@ -2,12 +2,12 @@ const token = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN
 const host = import.meta.env.PROD
   ? `${window.location.origin}/ingest`
   : import.meta.env.VITE_POSTHOG_HOST
-let analytics: Promise<typeof import('posthog-js').default | undefined> | undefined
+let analytics: Promise<typeof import('posthog-js/dist/module.full.no-external').default | undefined> | undefined
 
 export function initAnalytics() {
   if (!token || !host) return
 
-  analytics = import('posthog-js').then(({ default: posthog }) => {
+  analytics = import('posthog-js/dist/module.full.no-external').then(({ default: posthog }) => {
     posthog.init(token, {
       api_host: host,
       asset_host: host,
