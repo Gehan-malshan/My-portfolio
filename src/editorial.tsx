@@ -20,6 +20,7 @@ import ProjectDetail from './ProjectDetail'
 import AboutPage from './AboutPage'
 import VolunteeringMilestones from './VolunteeringMilestones'
 import TitleShine from './components/ui/TitleShine'
+import ShinyText from './components/ui/ShinyText'
 import { portfolio } from './data/portfolio'
 import SeoHead from './SeoHead'
 import { initAnalytics, trackEvent } from './analytics'
@@ -109,7 +110,7 @@ function Home() {
       <ProjectShowcase/>
       <TechLogos/>
       <GithubCalendar username={portfolio.githubUsername}/>
-      <section className="section education" id="education"><div className="section-inner"><h2><TitleShine>Education</TitleShine></h2><p className="section-intro">The academic foundation behind my software, systems, and cloud work.</p><EducationProgress items={portfolio.education}/><div className="cv-row"><div><h3><TitleShine>Curriculum Vitae (CV)</TitleShine></h3><p>Download my CV for a closer look at my projects, skills, and experience.</p></div><TacticalLink href={portfolio.cvPath} label="Download CV" download/></div><a className="education-explore-button" href="/about" onClick={openAbout}><span className="education-explore-label">Explore more about me</span><span className="education-explore-dot" aria-hidden="true"/></a></div></section>
+      <section className="section education" id="education"><div className="section-inner"><h2><TitleShine>Education</TitleShine></h2><p className="section-intro">The academic foundation behind my software, systems, and cloud work.</p><EducationProgress items={portfolio.education}/><a className="education-explore-button" href="/about" onClick={openAbout}><span className="education-explore-label"><ShinyText color="#303030" shineColor="#999999" speed={2.8} delay={1.4} shineWidth={32} softness={0.62} bands={2}>Explore more about me</ShinyText><span className="education-explore-hover-label" aria-hidden="true"><ShinyText color="#b9b9b9" shineColor="#ffffff" speed={2.8} delay={1.4} shineWidth={32} softness={0.62} bands={2}>Explore more about me</ShinyText></span></span><span className="education-explore-dot" aria-hidden="true"/></a><div className="cv-row"><div><h3><TitleShine>Curriculum Vitae (CV)</TitleShine></h3><p>Download my CV for a closer look at my projects, skills, and experience.</p></div><TacticalLink href={portfolio.cvPath} label="Download CV" download/></div></div></section>
       <section className="section volunteering" id="volunteering"><div className="section-inner"><h2><TitleShine>Volunteering</TitleShine></h2><p className="section-intro">The communities, teams, and initiatives I contribute to.</p><VolunteeringMilestones items={portfolio.volunteering}/></div></section>
     </main>
     <ContactFooter/>
