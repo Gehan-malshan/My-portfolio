@@ -109,7 +109,7 @@ function Home() {
       <ProjectShowcase/>
       <TechLogos/>
       <GithubCalendar username={portfolio.githubUsername}/>
-      <section className="section education" id="education"><div className="section-inner"><h2><TitleShine>Education</TitleShine></h2><p className="section-intro">The academic foundation behind my software, systems, and cloud work.</p><EducationProgress items={portfolio.education}/><div className="cv-row"><div><h3><TitleShine>Curriculum Vitae (CV)</TitleShine></h3><p>Download my CV for a closer look at my projects, skills, and experience.</p></div><TacticalLink href={portfolio.cvPath} label="Download CV" download/></div></div></section>
+      <section className="section education" id="education"><div className="section-inner"><h2><TitleShine>Education</TitleShine></h2><p className="section-intro">The academic foundation behind my software, systems, and cloud work.</p><EducationProgress items={portfolio.education}/><div className="cv-row"><div><h3><TitleShine>Curriculum Vitae (CV)</TitleShine></h3><p>Download my CV for a closer look at my projects, skills, and experience.</p></div><TacticalLink href={portfolio.cvPath} label="Download CV" download/></div><a className="education-explore-button" href="/about" onClick={openAbout}><span className="education-explore-label">Explore more about me</span><span className="education-explore-dot" aria-hidden="true"/></a></div></section>
       <section className="section volunteering" id="volunteering"><div className="section-inner"><h2><TitleShine>Volunteering</TitleShine></h2><p className="section-intro">The communities, teams, and initiatives I contribute to.</p><VolunteeringMilestones items={portfolio.volunteering}/></div></section>
     </main>
     <ContactFooter/>
