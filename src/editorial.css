@@ -397,11 +397,12 @@
 @media(max-width:850px){.footer-contact-row{grid-template-columns:repeat(3,70px);gap:15px}}
 @media(max-width:600px){.footer-invitation .contact-name{font-size:clamp(32px,9vw,54px);letter-spacing:-.035em;white-space:nowrap}.footer-contact-row{grid-template-columns:repeat(3,70px);gap:12px;width:max-content;max-width:100%;margin-top:50px}.footer-contact-row .contact-icon{grid-row:1}.footer-contact-row .tactical-button{grid-column:1/-1;grid-row:2;justify-self:center}}
 
-/* Alternate two monochrome background levels to separate the main sections. */
-:root{--section-dark:#050505;--section-raised:#151515}
+/* Use one continuous black canvas behind every section. */
+:root{--section-dark:#000;--section-raised:#000}
 .about-feature,.tech-section,.education{background:var(--section-raised)}
 .volunteering{background:var(--section-dark)}
 .site-footer{background:var(--section-dark)}
+.hero,.section,.project-showcase,.tech-section,.github-activity,.site-footer,.contact-shell,.footer-invitation{background:#000}
 
 /* Keep sections clipped without adding fixed oval light patches. */
 :is(.project-showcase,.tech-section,.github-activity,.education,.volunteering,.footer-invitation){position:relative;isolation:isolate;overflow:hidden}
