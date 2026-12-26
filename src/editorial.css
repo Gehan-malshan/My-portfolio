@@ -453,13 +453,9 @@
 /* Align prose consistently across the portfolio and detail pages at every viewport size. */
 main p{text-align:justify}
 
-/* Avoid full-width section borders so dividers can align with the content. */
+/* Keep the homepage sections and contact footer free of separator rules. */
 #top > :is(.hero,.section,.project-showcase,.tech-section,.github-activity){border-top:0;border-bottom:0}
 .site-footer,.footer-invitation{border-top:0;border-bottom:0}
-
-/* Match the contained divider lines used between sections on the About page. */
-#top > :is(.about-feature,.project-showcase,.tech-section,.github-activity,.education,.volunteering)::before,.site-footer::before{content:"";position:absolute;top:0;left:50%;z-index:3;width:min(calc(100% - 120px),1160px);height:1px;background:#3a3a3a;transform:translateX(-50%);pointer-events:none}
-@media(max-width:700px){#top > :is(.about-feature,.project-showcase,.tech-section,.github-activity,.education,.volunteering)::before,.site-footer::before{width:calc(100% - 36px)}}
 
 /* Align the About call to action and social links as one control row. */
 .about-action-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
