@@ -311,12 +311,12 @@
 .education-step-card:nth-child(even) .education-step-content p{color:#aaa}
 .education .section-intro{margin:-12px 0 42px;color:#aaa;font-size:17px;line-height:1.55}
 .education .cv-row{margin-top:42px;border-top:1px solid #292929;padding-top:32px}
-.education-explore-button{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-top:26px;padding:22px 32px;border-radius:999px;background:#fafafa;color:#111;text-align:center;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .9s cubic-bezier(.45,0,.55,1)}
+.education-explore-button{display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:100%;margin:26px auto 0;padding:22px 32px;border-radius:999px;background:#fafafa;color:#111;text-align:center;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .5s cubic-bezier(.45,0,.55,1)}
 .education-explore-label{position:relative;z-index:2;font-size:clamp(31px,3.3vw,47px);font-weight:600;line-height:1.08;letter-spacing:-.055em;white-space:nowrap}
-.education-explore-label>.shiny-text{transition:opacity .9s cubic-bezier(.45,0,.55,1)}
-.education-explore-hover-label{position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.45,0,.55,1)}
-.education-explore-dot{position:relative;z-index:1;flex:none;width:13.5px;height:13.5px;border-radius:50%;background:#111;transition:transform .9s cubic-bezier(.45,0,.55,1)}
-.education-explore-button::after{content:"";position:absolute;inset:0;z-index:3;padding:2px;border-radius:inherit;background:linear-gradient(110deg,#b9b9b9 30%,#fff 47%,#fff 53%,#b9b9b9 70%) 100% 0/300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;opacity:0;animation:education-outline-shine 4.2s ease-in-out infinite;transition:opacity .9s cubic-bezier(.45,0,.55,1)}
+.education-explore-label>.shiny-text{transition:opacity .5s cubic-bezier(.45,0,.55,1)}
+.education-explore-hover-label{position:absolute;inset:0;opacity:0;transition:opacity .5s cubic-bezier(.45,0,.55,1)}
+.education-explore-dot{position:relative;z-index:1;flex:none;width:13.5px;height:13.5px;border-radius:50%;background:#111;transition:transform .5s cubic-bezier(.45,0,.55,1)}
+.education-explore-button::after{content:"";position:absolute;inset:0;z-index:3;padding:2px;border-radius:inherit;background:linear-gradient(110deg,#b9b9b9 30%,#fff 47%,#fff 53%,#b9b9b9 70%) 100% 0/300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;opacity:0;animation:education-outline-shine 4.2s ease-in-out infinite;transition:opacity .5s cubic-bezier(.45,0,.55,1)}
 @keyframes education-outline-shine{0%,25%{background-position:100% 0}75%,100%{background-position:0 0}}
 .education-explore-button:is(:hover,:focus-visible){color:#fafafa}
 .education-explore-button:is(:hover,:focus-visible)::after{opacity:1}
